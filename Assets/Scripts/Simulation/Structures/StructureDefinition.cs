@@ -1,3 +1,5 @@
+using System;
+
 namespace CoreSiege.Simulation.Structures
 {
     public class StructureDefinition
@@ -7,7 +9,7 @@ namespace CoreSiege.Simulation.Structures
         public StructureCategory Category;
         public int Cost;
         public float MaxHp;
-
-        // need to add stats and modifiers here
+        public WeaponStats Weapon;
+        public ISupportEffect[] SupportEffects = Array.Empty<ISupportEffect>();
     }
 }

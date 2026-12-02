@@ -8,10 +8,11 @@ namespace CoreSiege.Simulation.Structures
         public readonly int Id;
         public readonly StructureDefinition Definition;
         public readonly GridPos Cell;
+        public readonly StatsModifier Modifiers = new();
 
         public float CurrentHp { get; private set; }
         public bool IsDestroyed => CurrentHp <= 0f;
-        public float MaxHp => Definition.MaxHp;
+        public float MaxHp => Definition.MaxHp + Modifiers.HpBonus;
 
         public event Action<Structure> OnDestroyed;
         public event Action<Structure> OnHpChanged;
