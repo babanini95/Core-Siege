@@ -129,6 +129,7 @@ The cascade is the best example of "the build decision caused this outcome", and
 3. **Data** in ScriptableObjects: `StructureData`, `SupportEffect`, `EnemyData`, `WaveData`.
 4. **Adjacency** in an `AdjacencyResolver` that recomputes `StatModifiers` whenever the grid changes, and fires an `OnModifiersChanged` event for the UI.
 5. **Income** summed in the Report state from base income plus `ScrapIncomeEffect` supporters.
+6. **Simulation** using pure C#. This can be extended for multiplayer.
 
 ## State Machine Architecture
 
@@ -154,12 +155,14 @@ The game runs on a hand-written state machine with four phases. Each state has o
 
 ```
 Scripts/
-  Core/        GameManager, GameContext, RunData
-  States/      IGameState, GameStateMachine, BuildState, DefendState, ReportState, EndState
-  Grid/        GridManager, PlacementController, AdjacencyResolver
-  Structures/  StructureData (SO), Structure (runtime), StatModifiers,
-               SupportEffect (SO base), DamageBuffEffect, HpBuffEffect, ScrapIncomeEffect, OnHitEffect
-  Enemies/     EnemyData (SO), Enemy, Runner/Breaker targeting
-  Waves/       WaveData (SO), WaveManager
+  Simulation/
+	Core/        GameManager, GameContext, RunData
+	States/      IGameState, GameStateMachine, BuildState, DefendState, ReportState, EndState
+	Grid/        GridManager, PlacementController, AdjacencyResolver
+	Structures/  StructureData (SO), Structure (runtime), StatModifiers,
+				   SupportEffect (SO base), DamageBuffEffect, HpBuffEffect, ScrapIncomeEffect, OnHitEffect
+	Enemies/     EnemyData (SO), Enemy, Runner/Breaker targeting
+	Waves/       WaveData (SO), WaveManager
   UI/
+  Data/
 ```
