@@ -61,6 +61,7 @@ namespace CoreSiege.Simulation.Grid
         public void Remove(Structure structure)
         {
             if (structure == null) return;
+            if (GetAt(structure.Cell) != structure) return;
             if (structuresByCell.Remove(structure.Cell))
             {
                 OnStructureRemoved?.Invoke(structure);

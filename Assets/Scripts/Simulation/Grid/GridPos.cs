@@ -2,7 +2,7 @@ using System;
 
 namespace CoreSiege.Simulation.Grid
 {
-    public class GridPos : IEquatable<GridPos>
+    public readonly struct GridPos : IEquatable<GridPos>
     {
         public readonly int X;
         public readonly int Y;
@@ -13,6 +13,7 @@ namespace CoreSiege.Simulation.Grid
             Y = y;
         }
 
+        // use manhattan distance
         public int GetDistance(GridPos other)
         {
             return Math.Abs(X - other.X) + Math.Abs(Y - other.Y);
@@ -22,5 +23,8 @@ namespace CoreSiege.Simulation.Grid
         public override bool Equals(object obj) => obj is GridPos other && Equals(other);
         public override int GetHashCode() => (X * 397) ^ Y;
         public override string ToString() => $"({X}, {Y})";
+
+        public static bool operator ==(GridPos left, GridPos right) => left.Equals(right);
+        public static bool operator !=(GridPos left, GridPos right) => !left.Equals(right);
     }
 }
